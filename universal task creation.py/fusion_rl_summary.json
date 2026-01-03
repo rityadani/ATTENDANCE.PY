@@ -1,0 +1,51 @@
+{
+  "fusion_rl_summary": {
+    "version": "1.1",
+    "reward_signals": {
+      "base_rewards": {
+        "success": 1.0,
+        "failure": -1.0
+      },
+      "latency_bands": {
+        "fast": {
+          "range_ms": "0-100",
+          "reward": 0.2
+        },
+        "degraded": {
+          "range_ms": "100-500", 
+          "reward": -0.1
+        },
+        "critical": {
+          "range_ms": "500+",
+          "reward": -0.5
+        }
+      },
+      "penalties": {
+        "partial_recovery": -0.3,
+        "repeated_action": -0.1
+      }
+    },
+    "normalization": {
+      "range": "[-1, 1]",
+      "method": "clamp"
+    },
+    "safety_constraints": {
+      "max_actions_per_cycle": 5,
+      "cycle_duration_minutes": 10,
+      "environment_restrictions": {
+        "prod": {
+          "allowed_actions": ["noop", "restart"],
+          "max_per_cycle": 2
+        },
+        "staging": {
+          "allowed_actions": ["scale_up", "scale_down", "restart", "noop"],
+          "max_per_cycle": 4
+        },
+        "dev": {
+          "allowed_actions": ["scale_up", "scale_down", "restart", "noop"],
+          "max_per_cycle": 5
+        }
+      }
+    }
+  }
+}
