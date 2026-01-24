@@ -1,0 +1,19 @@
+{
+  "day2_examples": {
+    "before_correction": {
+      "description": "Before: RL assumed signals and made aggressive decisions",
+      "input": {"app": "web", "state": "healthy"},
+      "output": {"action": "scale_up", "reason": "Assumed healthy means scale up"}
+    },
+    "after_correction": {
+      "description": "After: RL requires all signals, NOOP on insufficient data",
+      "input": {"app": "web", "state": "healthy"},
+      "output": {"action": "noop", "reason": "Missing required signals: ['env']"}
+    }
+  },
+  "deterministic_decisions": {
+    "description": "Same input always produces same output - no learning",
+    "test1": {"input": {"app": "web", "env": "prod", "state": "critical"}, "output": {"action": "restart"}},
+    "test2": {"input": {"app": "web", "env": "prod", "state": "critical"}, "output": {"action": "restart"}}
+  }
+}
