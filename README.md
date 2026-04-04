@@ -1,70 +1,55 @@
-# Universal RL Decision Layer
+# AI Exam Cheating Detector
 
-## Production Safety Guarantees
+## Features
+- **Face Movement Detection**: Monitors excessive head movements
+- **Eye Tracking**: Detects suspicious gaze patterns  
+- **Tab Switch Detection**: Alerts when switching away from exam
+- **Real-time Risk Scoring**: Calculates cheating probability
+- **Comprehensive Reporting**: Generates detailed exam reports
 
-This RL decision layer provides the following safety guarantees for production deployment:
+## Quick Setup
 
-### Input Validation
-- **Contract Enforcement**: All incoming specs are validated against required schema
-- **Type Safety**: Field types are strictly enforced (app_id: str, env: str, action: dict)
-- **Environment Constraints**: Only allowed environments (dev, staging, prod) are accepted
-- **Action Validation**: Only whitelisted action types are permitted
-
-### Safety Constraints
-- **Rate Limiting**: Maximum actions per cycle enforced (prod: 2, staging: 4, dev: 5)
-- **Environment Restrictions**: Production environment limited to safe actions only (noop, restart)
-- **Automatic Fallback**: Unsafe actions are automatically downgraded to noop
-- **Cycle Reset**: Action counters reset every 10 minutes
-
-### Error Handling
-- **Graceful Degradation**: Invalid specs are rejected with clear error messages
-- **Logging**: All validation failures and safety violations are logged
-- **No Silent Failures**: All errors are explicitly raised or logged
-
-### Learning Safety
-- **Reward Normalization**: All rewards clamped to [-1, 1] range
-- **Repeated Action Decay**: Prevents action loops through penalty scaling
-- **Latency Awareness**: Rewards consider response time quality
-
-## What This Layer Explicitly Does NOT Do
-
-- **Infrastructure Management**: Does not directly execute actions on infrastructure
-- **State Persistence**: Does not maintain long-term state or checkpoints  
-- **Multi-App Coordination**: Does not coordinate actions across multiple applications
-- **Resource Allocation**: Does not manage compute, memory, or network resources
-- **Monitoring Integration**: Does not directly integrate with monitoring systems
-- **Rollback Management**: Does not handle rollback or recovery procedures
-
-## Integration Points
-
-- **Input**: Receives validated app specs from orchestration layer
-- **Output**: Returns safe, validated action specs or fallback actions
-- **Feedback**: Accepts action results for reward calculation and learning
-
-## Usage
-
-```python
-from rl_decision_layer import RLDecisionLayer
-
-rl = RLDecisionLayer()
-
-# Process action request
-spec = {
-    "app_id": "my-app",
-    "env": "prod", 
-    "action": {"type": "restart"}
-}
-
-safe_spec = rl.process_action_request(spec)
-
-# Record result for learning
-result = {
-    "app_id": "my-app",
-    "action_type": "restart",
-    "success": True,
-    "latency_ms": 150,
-    "partial_recovery": False
-}
-
-reward = rl.record_action_result(result)
+### Desktop Version
+```bash
+pip install -r requirements.txt
+python exam_cheating_detector.py
 ```
+
+### Web Version
+Open `exam_detector_web.html` in browser (requires camera permissions)
+
+## Detection Methods
+
+### 1. Face Movement Analysis
+- Uses MediaPipe face mesh for precise tracking
+- Monitors head pose changes and excessive movements
+- Flags rapid or suspicious head movements
+
+### 2. Eye Tracking
+- Tracks eye landmarks and gaze direction
+- Detects rapid eye movements indicating screen scanning
+- Monitors for looking away from exam content
+
+### 3. Tab/Window Monitoring
+- Detects when user switches tabs or applications
+- Monitors window focus changes
+- Tracks time spent away from exam interface
+
+## Risk Scoring
+- **0-29%**: Low Risk (Normal behavior)
+- **30-59%**: Medium Risk (Some suspicious activity)
+- **60-100%**: High Risk (Multiple violations detected)
+
+## Industry Applications
+- Online education platforms
+- Professional certification exams
+- Remote proctoring services
+- Corporate training assessments
+
+## Technical Stack
+- **Computer Vision**: OpenCV + MediaPipe
+- **Machine Learning**: Real-time behavioral analysis
+- **Web Integration**: HTML5 + JavaScript APIs
+- **Cross-platform**: Windows/Mac/Linux support
+
+Press 'q' to quit desktop version or use browser controls for web version.

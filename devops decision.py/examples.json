@@ -1,19 +1,43 @@
 {
-  "day2_examples": {
-    "before_correction": {
-      "description": "Before: RL assumed signals and made aggressive decisions",
-      "input": {"app": "web", "state": "healthy"},
-      "output": {"action": "scale_up", "reason": "Assumed healthy means scale up"}
-    },
-    "after_correction": {
-      "description": "After: RL requires all signals, NOOP on insufficient data",
-      "input": {"app": "web", "state": "healthy"},
-      "output": {"action": "noop", "reason": "Missing required signals: ['env']"}
+  "runtime_contract_example": {
+    "input": {
+      "app_id": "checkout",
+      "environment": "dev",
+      "timestamp": "2026-03-30T00:00:00Z",
+      "telemetry": {
+        "cpu_usage": 82,
+        "memory_usage": 66,
+        "health_score": 71,
+        "error_rate": 9,
+        "latency_ms": 430,
+        "replicas": 2
+      }
     }
   },
-  "deterministic_decisions": {
-    "description": "Same input always produces same output - no learning",
-    "test1": {"input": {"app": "web", "env": "prod", "state": "critical"}, "output": {"action": "restart"}},
-    "test2": {"input": {"app": "web", "env": "prod", "state": "critical"}, "output": {"action": "restart"}}
+  "decision_output_example": {
+    "decision_id": "sample-id",
+    "app_id": "checkout",
+    "environment": "dev",
+    "action_requested": "scale_up",
+    "action_emitted": "scale_up",
+    "guard": {
+      "action_requested": "scale_up",
+      "action_allowed": true,
+      "environment": "dev",
+      "action_emitted": "scale_up",
+      "block_reason": ""
+    },
+    "orchestrator_acknowledged": true,
+    "execution_status": "verified",
+    "state_delta": {
+      "health_score": 0.0,
+      "cpu_usage": -12.0,
+      "error_rate": 0.0
+    },
+    "reward": 1.0,
+    "learning_applied": true,
+    "autonomy_level": "dev",
+    "learning_enabled": true,
+    "decision_count": 1
   }
 }
